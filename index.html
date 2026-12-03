@@ -21,15 +21,19 @@
       --shadow: 0 14px 38px rgba(49, 48, 69, .08);
     }
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
     body { min-height: 100vh; margin: 0; background: var(--paper); color: var(--ink); font: 15px/1.55 "DM Sans", sans-serif; }
     a { color: inherit; text-decoration: none; }
     button { font: inherit; }
     .page { width: min(1120px, calc(100% - 48px)); margin: 0 auto; }
-    header { display: flex; align-items: center; justify-content: space-between; padding: 27px 0; }
-    .brand { display: inline-flex; align-items: center; gap: 11px; font: 800 19px Manrope, sans-serif; letter-spacing: -.7px; }
+    header { position: sticky; top: 0; z-index: 4; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 14px 20px; margin: 0 -20px; border-bottom: 1px solid rgba(238,236,229,.8); background: rgba(247,246,241,.94); backdrop-filter: blur(12px); }
+    .brand { display: inline-flex; flex: 0 0 auto; align-items: center; gap: 11px; font: 800 19px Manrope, sans-serif; letter-spacing: -.7px; }
     .brand-mark { display: grid; width: 38px; height: 38px; place-items: center; border-radius: 13px; background: var(--purple); color: white; font-size: 20px; }
-    .header-note { color: var(--muted); font-size: 13px; }
+    .main-nav { display: flex; align-items: center; justify-content: center; gap: 5px; }
+    .main-nav a { padding: 9px 13px; border-radius: 11px; color: #707181; font-size: 13px; font-weight: 600; transition: background .18s ease, color .18s ease; }
+    .main-nav a:hover, .main-nav a:focus-visible { background: #eeeaff; color: #6754b7; }
+    .main-nav a:focus-visible, .brand:focus-visible, .category:focus-visible { outline: 3px solid var(--purple); outline-offset: 3px; }
+    .header-note { flex: 0 0 auto; color: var(--muted); font-size: 12px; }
     .intro { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 36px; align-items: center; min-height: 310px; margin: 32px 0 48px; padding: 46px 54px; overflow: hidden; border: 1px solid #e8e2fa; border-radius: 30px; background: linear-gradient(120deg, #eeeaff 0%, #f2efff 56%, #f8f2ff 100%); }
     .intro::before, .intro::after { position: absolute; content: ""; border: 1px solid rgba(120,102,198,.13); border-radius: 50%; pointer-events: none; }
     .intro::before { width: 340px; height: 340px; right: 3%; top: -215px; box-shadow: 0 0 0 28px rgba(255,255,255,.13), 0 0 0 56px rgba(255,255,255,.11); }
@@ -45,7 +49,7 @@
     .star { position: absolute; display: grid; width: 39px; height: 39px; place-items: center; border-radius: 50%; background: #fff1c8; color: #9c7d39; font-size: 19px; }
     .star.one { top: 20px; right: 7px; }
     .star.two { bottom: 12px; left: 3px; width: 31px; height: 31px; background: #dff3e9; color: #549878; font-size: 15px; }
-    .categories { padding-bottom: 60px; }
+    .categories { padding-bottom: 42px; }
     .section-heading { display: flex; justify-content: space-between; align-items: end; gap: 18px; margin-bottom: 21px; }
     .section-heading h2 { margin: 0 0 5px; font: 800 24px Manrope, sans-serif; letter-spacing: -.7px; }
     .section-heading p { margin: 0; color: var(--muted); font-size: 14px; }
@@ -53,7 +57,6 @@
     .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 17px; }
     .category { --accent: #7662bd; --soft: #eeeaff; position: relative; display: flex; min-height: 205px; flex-direction: column; justify-content: space-between; padding: 24px 25px; overflow: hidden; border: 1px solid color-mix(in srgb, var(--accent) 10%, white); border-radius: 23px; background: var(--soft); transition: transform .2s ease, box-shadow .2s ease; }
     .category:hover, .category:focus-visible { transform: translateY(-4px); box-shadow: var(--shadow); }
-    .category:focus-visible, .brand:focus-visible { outline: 3px solid var(--accent, var(--purple)); outline-offset: 4px; }
     .category::after { position: absolute; right: -37px; bottom: -79px; width: 184px; height: 184px; border: 1px solid color-mix(in srgb, var(--accent) 20%, transparent); border-radius: 50%; content: ""; box-shadow: 0 0 0 19px color-mix(in srgb, white 22%, transparent), 0 0 0 39px color-mix(in srgb, white 17%, transparent); transition: transform .25s ease; }
     .category:hover::after { transform: scale(1.08); }
     .category.algebra { --accent: #705bb8; --soft: #eeeaff; }
@@ -68,14 +71,19 @@
     .category p { max-width: 300px; margin: 0; color: #686a77; font-size: 13px; }
     .arrow { display: grid; width: 38px; height: 38px; flex: 0 0 auto; place-items: center; border: 1px solid rgba(255,255,255,.8); border-radius: 50%; background: rgba(255,255,255,.64); color: var(--accent); font-size: 18px; transition: transform .2s ease; }
     .category:hover .arrow { transform: translateX(3px); }
+    .extras { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 0 0 48px; }
+    .extra-card { min-height: 124px; padding: 20px 22px; border: 1px solid var(--line); border-radius: 20px; background: var(--white); }
+    .extra-card h2 { margin: 0 0 6px; font: 700 16px Manrope, sans-serif; }
+    .extra-card p { margin: 0; color: var(--muted); font-size: 13px; }
     footer { display: flex; align-items: center; justify-content: center; gap: 7px; padding: 0 0 28px; color: var(--muted); font-size: 12px; text-align: center; }
     footer span { color: #bc8e86; }
     .toast { position: fixed; right: 22px; bottom: 22px; z-index: 5; max-width: calc(100vw - 44px); padding: 13px 17px; border: 1px solid var(--line); border-radius: 13px; background: white; box-shadow: var(--shadow); font-size: 13px; opacity: 0; pointer-events: none; transform: translateY(8px); transition: .2s ease; }
     .toast.show { opacity: 1; transform: translateY(0); }
-    @media (max-width: 720px) {
-      .page { width: min(100% - 34px, 540px); }
-      header { padding: 19px 0; }
-      .header-note { font-size: 11px; }
+    @media (max-width: 800px) {
+      .page { width: min(100% - 34px, 640px); }
+      header { flex-wrap: wrap; gap: 8px 18px; padding-inline: 14px; margin-inline: -14px; }
+      .main-nav { order: 3; width: 100%; justify-content: space-between; }
+      .main-nav a { padding: 8px 11px; }
       .intro { grid-template-columns: 1fr; min-height: 0; margin: 22px 0 35px; padding: 31px 26px; }
       .intro-copy > p:not(.kicker) { font-size: 14px; }
       .welcome-art { display: none; }
@@ -87,11 +95,15 @@
       .category p { font-size: 12px; }
     }
     @media (max-width: 470px) {
-      .header-note { max-width: 105px; text-align: right; }
+      .page { width: calc(100% - 28px); }
+      .header-note { max-width: 105px; text-align: right; font-size: 10px; }
+      .main-nav { gap: 0; }
+      .main-nav a { padding: 8px 9px; font-size: 12px; }
       h1 { font-size: 34px; }
-      .grid { grid-template-columns: 1fr; }
+      .grid, .extras { grid-template-columns: 1fr; }
       .category { min-height: 166px; }
-      .categories { padding-bottom: 42px; }
+      .categories { padding-bottom: 32px; }
+      .extras { gap: 11px; margin-bottom: 34px; }
     }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; } }
   </style>
@@ -100,6 +112,12 @@
   <div class="page">
     <header>
       <a class="brand" href="#home" aria-label="the-fraction home"><span class="brand-mark" aria-hidden="true">÷</span>the-fraction</a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="#home" aria-current="page">Home</a>
+        <a href="#topics">Topics</a>
+        <a href="#practice">Practice</a>
+        <a href="#progress">Progress</a>
+      </nav>
       <div class="header-note">A little math, at your own pace ✨</div>
     </header>
 
@@ -116,29 +134,34 @@
         </div>
       </section>
 
-      <section class="categories" aria-labelledby="categories-title">
+      <section class="categories" id="topics" aria-labelledby="categories-title">
         <div class="section-heading">
           <div><h2 id="categories-title">What would you like to explore?</h2><p>Choose a cozy corner of math to start with.</p></div>
           <span class="gentle-note">You can always come back and try another 🌱</span>
         </div>
         <div class="grid">
-          <a class="category algebra" href="#algebra" data-category="Algebra">
+          <a class="category algebra" href="#practice" data-category="Algebra">
             <div class="card-top"><span class="category-icon" aria-hidden="true">x²</span><span class="topic-label">Patterns & puzzles</span></div>
             <div class="card-bottom"><div><h3>Algebra</h3><p>Find the unknown and make sense of equations.</p></div><span class="arrow" aria-hidden="true">→</span></div>
           </a>
-          <a class="category geometry" href="#geometry" data-category="Geometry">
+          <a class="category geometry" href="#practice" data-category="Geometry">
             <div class="card-top"><span class="category-icon" aria-hidden="true">△</span><span class="topic-label">Shapes & space</span></div>
             <div class="card-bottom"><div><h3>Geometry</h3><p>Explore shapes, angles, and the world around you.</p></div><span class="arrow" aria-hidden="true">→</span></div>
           </a>
-          <a class="category functions" href="#functions" data-category="Functions">
+          <a class="category functions" href="#practice" data-category="Functions">
             <div class="card-top"><span class="category-icon" aria-hidden="true">↗</span><span class="topic-label">Inputs & outputs</span></div>
             <div class="card-bottom"><div><h3>Functions</h3><p>Discover how numbers connect and change.</p></div><span class="arrow" aria-hidden="true">→</span></div>
           </a>
-          <a class="category statistics" href="#statistics" data-category="Statistics">
+          <a class="category statistics" href="#practice" data-category="Statistics">
             <div class="card-top"><span class="category-icon" aria-hidden="true">▥</span><span class="topic-label">Data & discovery</span></div>
             <div class="card-bottom"><div><h3>Statistics</h3><p>Read the story hidden in data and graphs.</p></div><span class="arrow" aria-hidden="true">→</span></div>
           </a>
         </div>
+      </section>
+
+      <section class="extras" aria-label="Study tools">
+        <article class="extra-card" id="practice"><h2>A little practice</h2><p>Pick a topic above and try one small problem. Learning takes shape with every attempt.</p></article>
+        <article class="extra-card" id="progress"><h2>Your progress, your pace</h2><p>Every minute you spend exploring counts. Keep going in the way that feels right for you.</p></article>
       </section>
     </main>
 
