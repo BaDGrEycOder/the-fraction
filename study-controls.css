@@ -1,0 +1,14 @@
+/* Shared, optional study controls for the-fraction pages. Add the controls markup and link this file from each page. */
+.study-preferences{position:fixed;right:16px;bottom:16px;z-index:1000;display:flex;gap:6px;padding:7px;border:1px solid var(--line,#e9e6de);border-radius:14px;background:var(--white,#fffefa);box-shadow:0 10px 28px rgba(40,38,58,.14)}
+.study-preferences button{padding:8px 10px;border:0;border-radius:9px;background:transparent;color:var(--ink,#292b39);font:600 12px/1.2 "DM Sans",sans-serif;cursor:pointer}
+.study-preferences button:hover,.study-preferences button[aria-pressed="true"]{background:#eeeaff;color:#6754b7}
+.study-preferences button:focus-visible{outline:3px solid #7866c6;outline-offset:2px}
+body.dark{color-scheme:dark;--ink:#eeeaf6;--muted:#b3aec1;--paper:#191923;--white:#252532;--line:#393747;--shadow:0 14px 38px rgba(0,0,0,.24);background:var(--paper);color:var(--ink)}
+body.dark header,body.dark .page>header{background-color:rgba(25,25,35,.96);border-color:var(--line)}
+body.dark :is(article,section,.card,.concept,.lesson-card,.practice-card,.practice,.question,.extra-card,.topic-card,.summary,.quiz-card,.sheet,.example,.tool-panel){background-color:var(--white);border-color:var(--line);color:var(--ink)}
+body.dark :is(p,small,.muted,.lesson-intro,.header-note,.breadcrumb){color:var(--muted)}
+body.dark :is(button,input,textarea){background-color:#2d2b3a;color:var(--ink);border-color:var(--line)}
+body.dark .hero,body.dark .intro{background:linear-gradient(120deg,#302b46,#292536);border-color:#49415f}
+body.dark .study-preferences{background:var(--white);border-color:var(--line)}
+@media(max-width:520px){.study-preferences{right:10px;bottom:10px}.study-preferences button{padding:9px 8px;font-size:11px}}
+@media(prefers-reduced-motion:reduce){.study-preferences *{transition:none!important}}
