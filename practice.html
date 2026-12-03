@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f6f1">
+  <meta name="description" content="Low-stress, step-by-step math practice for Algebra, Geometry, Functions, and Statistics.">
+  <title>Gentle Practice · the-fraction</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{color-scheme:light;--ink:#292b39;--muted:#77798a;--paper:#f7f6f1;--white:#fffefa;--purple:#7866c6;--line:#eeece5;--shadow:0 14px 38px rgba(49,48,69,.08)}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 "DM Sans",sans-serif}a{color:inherit;text-decoration:none}button{font:inherit}button:focus-visible,a:focus-visible{outline:3px solid #7866c6;outline-offset:3px}
+    .page{width:min(920px,calc(100% - 40px));margin:auto}header{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:20px 0;border-bottom:1px solid var(--line)}.brand{display:inline-flex;align-items:center;gap:10px;font:800 18px Manrope,sans-serif}.brand-mark{display:grid;width:36px;height:36px;place-items:center;border-radius:12px;background:var(--purple);color:white}.home-link{color:#6754b7;font-size:13px;font-weight:700}
+    .intro{margin:30px 0 22px;padding:28px 32px;border:1px solid #e8e2fa;border-radius:24px;background:linear-gradient(120deg,#eeeaff,#f8f2ff)}.eyebrow{margin:0 0 7px;color:#6d5bbc;font-size:10px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase}.intro h1{margin:0 0 7px;font:800 clamp(27px,4vw,36px)/1.15 Manrope,sans-serif;letter-spacing:-1px}.intro p{max-width:660px;margin:0;color:#69677a;font-size:14px}
+    .topic-picker{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:0 0 14px}.topic-button{padding:11px 8px;border:1px solid var(--line);border-radius:13px;background:var(--white);color:#727383;font-size:12px;font-weight:700;cursor:pointer}.topic-button[aria-pressed="true"]{border-color:#d6cef0;background:#eeeaff;color:#6654b3}.topic-button:hover{border-color:#b9abdf}
+    .quiz-card{padding:24px;border:1px solid var(--line);border-radius:22px;background:var(--white);box-shadow:0 8px 26px rgba(49,48,69,.035)}.quiz-meta{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:12px;color:var(--muted);font-size:12px}.progress-track{height:7px;flex:1;overflow:hidden;border-radius:8px;background:#efede8}.progress-fill{width:0;height:100%;border-radius:inherit;background:#92c9a9;transition:width .25s ease}.question-label{margin:20px 0 7px;color:#77798a;font-size:11px;font-weight:700;letter-spacing:.8px;text-transform:uppercase}.question{margin:0 0 17px;font:700 clamp(18px,3vw,23px)/1.35 Manrope,sans-serif}.answers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.answer{padding:12px 14px;border:1px solid #ebe8e1;border-radius:12px;background:#fffefa;text-align:left;cursor:pointer;transition:background .15s,border-color .15s}.answer:hover:not(:disabled){border-color:#b9abdf;background:#faf8ff}.answer:disabled{cursor:default}.answer.correct{border-color:#77b18d;background:#e8f5eb;color:#39744e}.answer.incorrect{border-color:#d99a95;background:#fff0ee;color:#9e4e4e}
+    .feedback{min-height:26px;margin:12px 0 0;color:#526b59;font-size:13px;font-weight:600}.hint-area{margin-top:11px}.hint-button{padding:8px 11px;border:1px solid #eee6ce;border-radius:10px;background:#fff8e6;color:#826c37;font-size:12px;font-weight:700;cursor:pointer}.hint-button:hover{background:#fff1cf}.hint-text{margin:9px 0 0;padding:11px 13px;border-radius:11px;background:#fff8e6;color:#6f6040;font-size:12px}.quiz-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:18px}.gentle-note{color:var(--muted);font-size:11px}.next-button{padding:10px 15px;border:0;border-radius:11px;background:#7866c6;color:white;font-size:12px;font-weight:700;cursor:pointer}.next-button:disabled{background:#d8d5df;color:#777585;cursor:not-allowed}.complete{padding:10px 13px;border-radius:11px;background:#e8f5eb;color:#39744e;font-size:13px;font-weight:700}footer{padding:24px 0 30px;color:var(--muted);font-size:12px;text-align:center}
+    @media(max-width:600px){.page{width:calc(100% - 28px)}header{padding:15px 0}.intro{padding:23px 20px}.topic-picker{grid-template-columns:repeat(2,1fr)}.quiz-card{padding:18px}.answers{grid-template-columns:1fr}.quiz-footer{align-items:flex-start;flex-direction:column}.next-button{width:100%}.gentle-note{line-height:1.4}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition-duration:.01ms!important}}
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">÷</span>the-fraction</a><a class="home-link" href="index.html">← Back to topics</a></header>
+    <main>
+      <section class="intro"><p class="eyebrow">A calm place to practice</p><h1>Small steps. No pressure.</h1><p>Choose a topic, try a question, and ask for a hint whenever you need one. Getting something wrong is part of figuring it out—take your time.</p></section>
+      <nav class="topic-picker" aria-label="Choose a math topic"><button class="topic-button" data-topic="algebra" aria-pressed="true">Algebra</button><button class="topic-button" data-topic="geometry" aria-pressed="false">Geometry</button><button class="topic-button" data-topic="functions" aria-pressed="false">Functions</button><button class="topic-button" data-topic="statistics" aria-pressed="false">Statistics</button></nav>
+      <section class="quiz-card" aria-labelledby="question-title">
+        <div class="quiz-meta"><span id="topic-label">Algebra</span><div class="progress-track" role="progressbar" aria-label="Topic quiz progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="progress-fill"></div></div><span id="question-count">1 / 3</span></div>
+        <p class="question-label">Take a moment to think</p><h2 class="question" id="question-title"></h2>
+        <div class="answers" role="group" aria-label="Answer choices"></div>
+        <p class="feedback" aria-live="polite"></p>
+        <div class="hint-area"><button class="hint-button" type="button">Show me a hint</button><p class="hint-text" hidden aria-live="polite"></p></div>
+        <div class="quiz-footer"><span class="gentle-note">Hints are here to help—use as many as you need.</span><button class="next-button" type="button" disabled>Check answer</button></div>
+      </section>
+    </main>
+    <footer>Learning is progress, not perfection. You’ve got this.</footer>
+  </div>
+  <script>
+    const quizzes={
+      algebra:[
+        {question:'Solve 3x + 5 = 20. What is x?',answers:['x = 3','x = 5','x = 15','x = 25'],correct:1,hints:['First, undo the +5. Subtract 5 from both sides.','Now you have 3x = 15. What operation undoes multiplying by 3?'],explain:'You got it! Subtract 5 to get 3x = 15, then divide both sides by 3. So x = 5.'},
+        {question:'Which value makes 2x − 3 < 7 true?',answers:['x = 3','x = 5','x = 6','x = 8'],correct:0,hints:['Add 3 to both sides, so 2x < 10.','Divide by 2. The solution is any number less than 5.'],explain:'That works: 2(3) − 3 = 3, and 3 is less than 7.'},
+        {question:'Simplify 3x + 2x − 4.',answers:['5x − 4','5x − 1','6x − 4','x − 4'],correct:0,hints:['Look for like terms: both 3x and 2x have an x.','Add their coefficients, 3 + 2, and keep the −4.'],explain:'Exactly. 3x + 2x = 5x, and the constant −4 stays as it is.'}
+      ],
+      geometry:[
+        {question:'Two angles in a triangle are 60° and 70°. What is the third angle?',answers:['40°','50°','60°','70°'],correct:1,hints:['The three angles inside every triangle add to 180°.','Subtract 60° and 70° from 180°.'],explain:'Correct! 180° − 60° − 70° = 50°.'},
+        {question:'A right triangle has legs 3 and 4. What is the hypotenuse?',answers:['5','6','7','12'],correct:0,hints:['Use a² + b² = c² for the two shorter sides and the hypotenuse.','3² + 4² = 9 + 16 = 25. What number squared is 25?'],explain:'That’s right: c² = 25, so the hypotenuse c = 5.'},
+        {question:'Which angle is obtuse?',answers:['45°','90°','120°','180°'],correct:2,hints:['A right angle is 90°. An obtuse angle is bigger than 90° but smaller than 180°.','Which choice is between 90° and 180°?'],explain:'Yes! 120° is greater than 90° and less than 180°, so it is obtuse.'}
+      ],
+      functions:[
+        {question:'A line rises 6 units and runs 3 units. What is its slope?',answers:['½','2','3','9'],correct:1,hints:['Slope = rise ÷ run.','Divide 6 by 3.'],explain:'Exactly. The slope is 6 ÷ 3 = 2.'},
+        {question:'In y = 4x − 2, where does the line cross the y-axis?',answers:['−2','2','4','−4'],correct:0,hints:['The y-intercept is the constant term in y = mx + b.','Here the equation is already in that form: y = 4x + (−2).'],explain:'Right! The y-intercept is −2, so the line crosses at (0, −2).'},
+        {question:'Which equation makes an upward-opening parabola?',answers:['y = −x²','y = x² + 1','y = 2x + 1','y = −2x²'],correct:1,hints:['A parabola opens upward when the number multiplying x² is positive.','Which equation has a positive x² coefficient?'],explain:'Nice! The coefficient of x² is positive, so y = x² + 1 opens upward.'}
+      ],
+      statistics:[
+        {question:'What is the mean of 2, 4, and 6?',answers:['3','4','5','6'],correct:1,hints:['Add the values, then divide by how many values there are.','2 + 4 + 6 = 12. Divide 12 by 3.'],explain:'That’s it! The mean is 12 ÷ 3 = 4.'},
+        {question:'What is the median of 1, 3, 5, 7, 9?',answers:['3','5','7','25'],correct:1,hints:['The median is the middle value after the numbers are in order.','There are five values, so look at the third one.'],explain:'Correct—the middle value is 5.'},
+        {question:'A bag has 2 blue and 2 red counters. What is the chance of picking blue?',answers:['1 in 4','1 in 3','1 in 2','Certain'],correct:2,hints:['Probability = wanted outcomes ÷ all outcomes.','There are 2 blue counters out of 4 total. Simplify 2/4.'],explain:'You got it! 2 out of 4 is 2/4, which simplifies to 1/2.'}
+      ]
+    };
+    const state={topic:'algebra',index:0,selected:null,hintIndex:0};
+    const questionEl=document.querySelector('.question'),answersEl=document.querySelector('.answers'),feedbackEl=document.querySelector('.feedback'),hintButton=document.querySelector('.hint-button'),hintText=document.querySelector('.hint-text'),nextButton=document.querySelector('.next-button'),progressTrack=document.querySelector('.progress-track'),progressFill=document.querySelector('.progress-fill');
+    function render(){const list=quizzes[state.topic],item=list[state.index];state.selected=null;state.hintIndex=0;document.querySelector('#topic-label').textContent=state.topic[0].toUpperCase()+state.topic.slice(1);document.querySelector('#question-count').textContent=`${state.index+1} / ${list.length}`;questionEl.textContent=item.question;answersEl.replaceChildren();item.answers.forEach((text,i)=>{const button=document.createElement('button');button.type='button';button.className='answer';button.textContent=text;button.addEventListener('click',()=>selectAnswer(i));answersEl.append(button)});feedbackEl.textContent='';hintText.hidden=true;hintText.textContent='';hintButton.disabled=false;hintButton.textContent='Show me a hint';nextButton.disabled=true;nextButton.textContent='Check answer';progressFill.style.width=`${Math.round(state.index/list.length*100)}%`;progressTrack.setAttribute('aria-valuenow',String(Math.round(state.index/list.length*100)));}
+    function selectAnswer(index){if(state.selected!==null)return;state.selected=index;const item=quizzes[state.topic][state.index],buttons=[...answersEl.querySelectorAll('.answer')],correct=index===item.correct;buttons.forEach((button,i)=>{button.disabled=true;if(i===item.correct)button.classList.add('correct');else if(i===index)button.classList.add('incorrect')});feedbackEl.textContent=correct?item.explain:'That’s a thoughtful try. Have another look at the hints, then carry on when you’re ready.';feedbackEl.style.color=correct?'#39744e':'#8a6c45';nextButton.disabled=false;nextButton.textContent=state.index===quizzes[state.topic].length-1?'Finish this set':'Next question';}
+    document.querySelectorAll('.topic-button').forEach(button=>button.addEventListener('click',()=>{document.querySelectorAll('.topic-button').forEach(tab=>tab.setAttribute('aria-pressed','false'));button.setAttribute('aria-pressed','true');state.topic=button.dataset.topic;state.index=0;render()}));
+    hintButton.addEventListener('click',()=>{const item=quizzes[state.topic][state.index];if(state.hintIndex<item.hints.length){hintText.textContent=`Hint ${state.hintIndex+1}: ${item.hints[state.hintIndex]}`;hintText.hidden=false;state.hintIndex++;if(state.hintIndex===item.hints.length)hintButton.textContent='Show hint again'}else{hintText.textContent=`Hint: ${item.hints[state.hintIndex-1]}`;hintText.hidden=false}});
+    nextButton.addEventListener('click',()=>{if(state.selected===null)return;const list=quizzes[state.topic];if(state.index<list.length-1){state.index++;render();return}questionEl.textContent='Lovely work—you completed this practice set!';answersEl.replaceChildren();feedbackEl.textContent='Choose a topic above to keep practicing, or take a well-earned break.';feedbackEl.style.color='#39744e';hintText.hidden=true;hintButton.disabled=true;nextButton.disabled=true;nextButton.textContent='Set complete';progressFill.style.width='100%';progressTrack.setAttribute('aria-valuenow','100');document.querySelector('#question-count').textContent=`${list.length} / ${list.length}`});
+    render();
+  </script>
+</body>
+</html>
