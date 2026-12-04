@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f6f1">
+  <meta name="description" content="Explore how slope and y-intercept change a line with this interactive coordinate grid.">
+  <title>Interactive Line Explorer · the-fraction</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="study-controls.css">
+  <style>
+    :root{color-scheme:light;--ink:#292b39;--muted:#77798a;--paper:#f7f6f1;--white:#fffefa;--line:#e9e6de;--purple:#7866c6;--grid:#e8e5ee}
+    *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 "DM Sans",sans-serif}a{color:inherit;text-decoration:none}button,input{font:inherit}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #7866c6;outline-offset:3px}.page{width:min(920px,calc(100% - 32px));margin:auto}
+    header{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:15px 0;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:9px;font:800 17px Manrope,sans-serif}.brand-mark{display:grid;width:35px;height:35px;place-items:center;border-radius:11px;background:var(--purple);color:white}.nav{display:flex;flex-wrap:wrap;gap:12px;color:var(--muted);font-size:12px;font-weight:600}.nav a:hover{color:var(--purple)}
+    .intro{margin:25px 0 16px;padding:24px 27px;border:1px solid #f1dfd4;border-radius:22px;background:linear-gradient(120deg,#ffeadb,#fff4e9)}.eyebrow{margin:0 0 6px;color:#a35f35;font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase}.intro h1{margin:0 0 6px;font:800 clamp(25px,4vw,34px)/1.15 Manrope,sans-serif;letter-spacing:-.8px}.intro p{margin:0;color:#6b6870;font-size:13px}
+    .explorer{padding:20px;border:1px solid var(--line);border-radius:20px;background:var(--white)}.equation{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 13px}.equation h2{margin:0;font:800 18px Manrope,sans-serif}.equation output{padding:7px 11px;border-radius:10px;background:#ffeadb;color:#92572f;font:800 16px Manrope,sans-serif;white-space:nowrap}.graph-shell{max-width:480px;margin:auto;padding:8px;border:1px solid var(--line);border-radius:16px;background:#fffefa}.graph{display:block;width:100%;height:auto}.gridline{stroke:var(--grid);stroke-width:1}.axis{stroke:#88899a;stroke-width:1.6}.tick-label{fill:#77798a;font:11px "DM Sans",sans-serif}.line-graph{stroke:#7866c6;stroke-width:4;stroke-linecap:round}.point{fill:#df9b58;stroke:white;stroke-width:2}.grid-description{margin:9px 0 0;color:var(--muted);font-size:11px;text-align:center}
+    .controls{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}.control{padding:13px;border:1px solid var(--line);border-radius:13px;background:#fbfaf7}.control label{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;font-size:12px;font-weight:700}.control output{color:#6754b7;font:800 13px Manrope,sans-serif}.control input{width:100%;accent-color:#7866c6}.range-labels{display:flex;justify-content:space-between;color:var(--muted);font-size:10px}.explanation{margin:14px 0 0;padding:11px 13px;border-radius:12px;background:#f3f0fa;color:#62577c;font-size:12px}.explanation strong{color:#59499a}footer{padding:20px 0 90px;color:var(--muted);font-size:11px;text-align:center}
+    body.dark .intro{background:linear-gradient(120deg,#47342c,#342b2b);border-color:#554238}body.dark .intro p{color:#d0c8cc}body.dark .graph-shell{background:#252532}body.dark .tick-label{fill:#b3aec1}body.dark .gridline{stroke:#454252}body.dark .axis{stroke:#9995a8}body.dark .control{background:#252532;border-color:var(--line)}body.dark .equation output{background:#47342c;color:#f1c29c}body.dark .explanation{background:#332e49;color:#d4cbea}
+    @media(max-width:560px){.page{width:calc(100% - 24px)}header{align-items:flex-start;flex-direction:column}.nav{gap:9px}.intro{padding:20px}.explorer{padding:14px}.controls{grid-template-columns:1fr;gap:9px}.equation h2{font-size:16px}}
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">÷</span>the-fraction</a><nav class="nav" aria-label="Main navigation"><a href="index.html">Home</a><a href="functions.html">Functions lesson</a><a href="cheat-sheet.html">Formula Sheet</a><a href="progress.html">Progress</a></nav></header>
+    <main>
+      <section class="intro"><p class="eyebrow">Interactive graph · functions</p><h1>Move the line, make a connection.</h1><p>Adjust the slope and y-intercept sliders to see how each number changes the line in y = mx + b. The y-intercept is where the line crosses the vertical axis.</p></section>
+      <section class="explorer" aria-labelledby="explorer-title">
+        <div class="equation"><h2 id="explorer-title">Your line</h2><output id="equation" aria-live="polite">y = 1x + 0</output></div>
+        <div class="graph-shell">
+          <svg class="graph" viewBox="0 0 360 270" role="img" aria-labelledby="graph-title graph-desc">
+            <title id="graph-title">Interactive coordinate grid</title><desc id="graph-desc">A coordinate plane showing the line y equals one times x plus zero.</desc>
+            <g aria-hidden="true">
+              <path class="gridline" d="M30 30V230 M60 30V230 M90 30V230 M120 30V230 M150 30V230 M180 30V230 M210 30V230 M240 30V230 M270 30V230 M300 30V230 M330 30V230 M30 30H330 M30 50H330 M30 70H330 M30 90H330 M30 110H330 M30 130H330 M30 150H330 M30 170H330 M30 190H330 M30 210H330 M30 230H330"/>
+              <path class="axis" d="M30 130H330 M180 30V230"/>
+              <text class="tick-label" x="35" y="145">−5</text><text class="tick-label" x="87" y="145">−3</text><text class="tick-label" x="147" y="145">−1</text><text class="tick-label" x="207" y="145">1</text><text class="tick-label" x="267" y="145">3</text><text class="tick-label" x="321" y="145">5</text>
+              <text class="tick-label" x="165" y="34">5</text><text class="tick-label" x="165" y="74">3</text><text class="tick-label" x="165" y="114">1</text><text class="tick-label" x="162" y="174">−2</text><text class="tick-label" x="162" y="214">−4</text><text class="tick-label" x="336" y="134">x</text><text class="tick-label" x="185" y="25">y</text>
+            </g>
+            <line id="graph-line" class="line-graph" x1="30" y1="30" x2="330" y2="230"/>
+            <circle id="intercept-point" class="point" cx="180" cy="130" r="5"/>
+          </svg>
+          <p class="grid-description" id="intercept-description">The line crosses the y-axis at (0, 0).</p>
+        </div>
+        <div class="controls">
+          <div class="control"><label for="slope-slider">Slope (m) <output id="slope-value" for="slope-slider">1</output></label><input id="slope-slider" type="range" min="-3" max="3" step="0.5" value="1" aria-describedby="slope-help"><div class="range-labels" id="slope-help"><span>−3 · slopes down</span><span>3 · slopes up</span></div></div>
+          <div class="control"><label for="intercept-slider">Y-intercept (b) <output id="intercept-value" for="intercept-slider">0</output></label><input id="intercept-slider" type="range" min="-5" max="5" step="1" value="0" aria-describedby="intercept-help"><div class="range-labels" id="intercept-help"><span>−5</span><span>5</span></div></div>
+        </div>
+        <p class="explanation" id="line-explanation" aria-live="polite"><strong>Slope 1:</strong> for every 1 step right, the line rises 1. <strong>Intercept 0:</strong> it crosses the y-axis at zero.</p>
+      </section>
+    </main>
+    <footer>Try changing one slider at a time and notice what stays the same.</footer>
+  </div>
+  <div class="study-preferences" aria-label="Study preferences"><button id="study-theme" type="button" aria-pressed="false" aria-label="Turn on dark mode">☾ Dark</button><button id="study-audio" type="button" aria-pressed="false" aria-label="Turn on ambient study tones">♫ Study sounds</button><span id="study-audio-status" class="visually-hidden" aria-live="polite"></span></div>
+  <script src="study-controls.js" defer></script>
+  <script>
+    const slopeSlider=document.querySelector('#slope-slider');
+    const interceptSlider=document.querySelector('#intercept-slider');
+    const line=document.querySelector('#graph-line');
+    const interceptPoint=document.querySelector('#intercept-point');
+    const equation=document.querySelector('#equation');
+    const slopeValue=document.querySelector('#slope-value');
+    const interceptValue=document.querySelector('#intercept-value');
+    const explanation=document.querySelector('#line-explanation');
+    const interceptDescription=document.querySelector('#intercept-description');
+    const svgNS='http://www.w3.org/2000/svg';
+    function formatNumber(value){return Number.isInteger(value)?String(value):String(value).replace('-', '−')}
+    function updateGraph(){
+      const m=Number(slopeSlider.value),b=Number(interceptSlider.value);
+      slopeValue.textContent=formatNumber(m);interceptValue.textContent=formatNumber(b);
+      equation.textContent=`y = ${formatNumber(m)}x ${b<0?'−':'+'} ${formatNumber(Math.abs(b))}`;
+      const scale=30,centerX=180,centerY=130;
+      const toX=x=>centerX+x*scale,toY=y=>centerY-y*scale;
+      const candidates=[];
+      const add=(x,y)=>{if(x>=-5.0001&&x<=5.0001&&y>=-5.0001&&y<=5.0001&&!candidates.some(p=>Math.abs(p.x-x)<.0001&&Math.abs(p.y-y)<.0001))candidates.push({x,y})};
+      add(-5,m*-5+b);add(5,m*5+b);
+      if(m!==0){add((-5-b)/m,-5);add((5-b)/m,5)}
+      if(candidates.length>=2){const [p1,p2]=[candidates[0],candidates[1]];line.setAttribute('x1',toX(p1.x));line.setAttribute('y1',toY(p1.y));line.setAttribute('x2',toX(p2.x));line.setAttribute('y2',toY(p2.y))}
+      const visibleIntercept=b>=-5&&b<=5;
+      interceptPoint.setAttribute('cx',centerX);interceptPoint.setAttribute('cy',toY(Math.max(-5,Math.min(5,b))));interceptPoint.style.display=visibleIntercept?'':'none';
+      interceptDescription.textContent=visibleIntercept?`The line crosses the y-axis at (0, ${formatNumber(b)}).`:`The y-intercept (${formatNumber(b)}) is outside the visible grid.`;
+      const slopeText=m===0?'The line is horizontal.':`For every 1 step right, the line ${m>0?'rises':'falls'} ${formatNumber(Math.abs(m))}.`;
+      explanation.innerHTML=`<strong>Slope ${formatNumber(m)}:</strong> ${slopeText} <strong>Intercept ${formatNumber(b)}:</strong> it crosses the y-axis at ${formatNumber(b)}.`;
+      document.querySelector('#graph-desc').textContent=`A coordinate plane showing y equals ${formatNumber(m)} times x plus ${formatNumber(b)}.`;
+    }
+    slopeSlider.addEventListener('input',updateGraph);interceptSlider.addEventListener('input',updateGraph);updateGraph();
+  </script>
+</body>
+</html>
